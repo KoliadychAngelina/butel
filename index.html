@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вікторія Бутель — Дизайнер інтер'єру & Креатор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FAF7F2;
+      --bg-secondary: #F2ECE1;
+      --bg-card: #FFFFFF;
+      --text-main: #1F1D1A;
+      --text-muted: #6E685F;
+      --accent: #A66E4E;
+      --accent-dark: #855336;
+      --accent-light: #EADCD0;
+      --border: rgba(31, 29, 26, 0.1);
+      --shadow: 0 20px 40px -15px rgba(31, 29, 26, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.15;
+    }
+
+    /* Прогрес-бар прокрутки */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #D4A373);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s ease;
+    }
+
+    /* Навігація */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 900;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-btn {
+      padding: 0.55rem 1.25rem;
+      background: var(--text-main);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Головний екран (Hero) */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8.5rem 2rem 5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 95vh;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .typing-wrapper {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      min-height: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-primary {
+      padding: 0.95rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px -5px rgba(166, 110, 78, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      padding: 0.95rem 2rem;
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Фото в Hero */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      border-radius: 200px 200px 28px 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 8px solid #fff;
+      background: var(--bg-secondary);
+      transition: transform 0.5s ease;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-6px);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.7s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: 24px;
+      left: -24px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 1.35rem;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--border);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .floating-card span {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Спільні стилі секцій */
+    section {
+      padding: 5.5rem 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.8rem;
+    }
+
+    .section-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Про мене (Bento-сітка) */
+    .about-section {
+      background: var(--bg-secondary);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bento-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .bento-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      padding: 0.38rem 0.85rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Мої роботи (Галерея з фільтрами) */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text-main);
+      color: #fff;
+      border-color: var(--text-main);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px -15px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .work-img-wrap {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    .work-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .work-card:hover .work-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .work-category {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .work-body {
+      padding: 1.75rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .work-body h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .work-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .work-more {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Таймлайн (Мій досвід) */
+    .timeline-section {
+      background: var(--bg-secondary);
+    }
+
+    .timeline {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid var(--accent-light);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      background: var(--bg-card);
+      padding: 1.75rem 2rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.55rem;
+      top: 1.9rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-secondary);
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.55rem;
+      margin: 0.35rem 0 0.6rem;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Контакти */
+    .contact-box {
+      background: var(--text-main);
+      color: #fff;
+      border-radius: 32px;
+      padding: 4rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: color 0.25s ease;
+    }
+
+    .contact-links a:hover {
+      color: #E2B89B;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #E2B89B;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #BE825F;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Модальне вікно перегляду роботи */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      max-width: 860px;
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      background: var(--bg-secondary);
+    }
+
+    .modal-info {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-main);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Анімація появи блоків при скролі */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Адаптивність під телефони */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 7rem;
+        gap: 2.5rem;
+      }
+      .hero p { margin: 0 auto 2rem; }
+      .hero-actions { justify-content: center; }
+      .col-7, .col-5, .col-4 { grid-column: span 12; }
+      .contact-box { grid-template-columns: 1fr; padding: 2.5rem 1.75rem; }
+      .modal-content { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+      nav ul { display: none; }
+      .floating-card { left: 12px; bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Навігація -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Viktoria <span>Butel</span></a>
+      <nav>
+        <ul>
+          <li><a href="#about">Про мене</a></li>
+          <li><a href="#works">Мої роботи</a></li>
+          <li><a href="#journey">Мій шлях</a></li>
+          <li><a href="#contact">Знайомство</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="nav-btn">Написати мені</a>
+    </div>
+  </header>
+
+  <!-- Головний блок -->
+  <section class="hero">
+    <div class="reveal">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        ТФК ЛНТУ • Дизайн інтер'єру
+      </div>
+      <h1>Привіт, я <em>Вікторія Бутель</em></h1>
+      <div class="typing-wrapper" id="typingText"></div>
+      <p>
+        Мені 17 років, і я створюю естетику навколо себе: від архітектурної графіки та еко-декору з дерева до затишних інтер'єрів і авторського лате-арту. Обожнюю творчі виклики, рух і щирі знайомства.
+      </p>
+      <div class="hero-actions">
+        <a href="#works" class="btn-primary">Дивитись мої роботи</a>
+        <a href="#about" class="btn-secondary">Дізнатись більше</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h4>17</h4>
+          <span>років натхнення</span>
+        </div>
+        <div class="stat-item">
+          <h4>5 років</h4>
+          <span>у командному волейболі</span>
+        </div>
+        <div class="stat-item">
+          <h4>100%</h4>
+          <span>креативу в кожній деталі</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="photo-frame">
+        <!-- Твоє головне фото -->
+        <img src="me.jpg" alt="Вікторія Бутель">
+      </div>
+      <div class="floating-card">
+        <strong>Дизайнер & Бариста</strong>
+        <span>Відкрита до нових проєктів ✨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Про мене -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Знайомство</span>
+        <h2>Трохи більше про мене та мій світ</h2>
+        <p>Поєдную архітектурне бачення простору, спортивну витривалість і любов до живого спілкування з людьми.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card col-7 reveal">
+          <div class="bento-icon">🏛️</div>
+          <h3>Майбутній дизайнер інтер'єру (ТФК ЛНТУ)</h3>
+          <p>
+            Навчаюся у Технічному фаховому коледжі ЛНТУ за спеціальністю «Дизайн інтер'єру». Для мене дизайн — це не просто підбір кольорів чи меблів, а створення атмосфери, в якій людині хочеться жити, мріяти й відпочивати. Я дуже креативна, постійно шукаю нестандартні композиції, працюю з графікою, світлом та природними текстурами.
+          </p>
+          <div class="tags-list">
+            <span class="tag">Композиція та простір</span>
+            <span class="tag">Архітектурний скетчинг</span>
+            <span class="tag">Робота з фактурами</span>
+            <span class="tag">Креативне мислення</span>
+          </div>
+        </div>
+
+        <div class="bento-card col-5 reveal">
+          <div class="bento-icon">☕</div>
+          <h3>Кава як полотно для творчості</h3>
+          <p>
+            Маю досвід роботи баристою, і це була справжня любов! Приготування кави навчило мене відчувати настрій людей і додавати краплю мистецтва у звичайний ранок. Малювання на каві (лате-арт) стало для мене окремим видом медитації та способом дарувати гостям щирі посмішки.
+          </p>
+        </div>
+
+        <div class="bento-card col-4 reveal">
+          <div class="bento-icon">🏐</div>
+          <h3>5 років волейболу</h3>
+          <p>
+            П'ять років у волейболі загартували мій характер. Це про командну підтримку, швидку реакцію, дисципліну та вміння йти до результату навіть у найнапруженіші моменти.
+          </p>
+        </div>
+
+        <div class="bento-card col-4 reveal">
+          <div class="bento-icon">💪</div>
+          <h3>Спортзал і баланс</h3>
+          <p>
+            Регулярно ходжу в зал, адже фізична активність перезавантажує думки, додає енергії для навчання та допомагає тримати внутрішній фокус.
+          </p>
+        </div>
+
+        <div class="bento-card col-4 reveal">
+          <div class="bento-icon">✨</div>
+          <h3>Нові знайомства</h3>
+          <p>
+            Я відкрита, комунікабельна та обожнюю знайомитися з цікавими людьми. Вірю, що кожна нова зустріч може перерости у круту дружбу або спільний творчий проєкт.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мої роботи -->
+  <section id="works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Портфоліо</span>
+        <h2>Мої творчі роботи</h2>
+        <p>Натисни на будь-яку роботу, щоб роздивитися деталі та дізнатися історію її створення.</p>
+      </div>
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">Усі роботи</button>
+        <button class="filter-btn" data-filter="graphics">Графіка</button>
+        <button class="filter-btn" data-filter="decor">Інтер'єрний декор</button>
+        <button class="filter-btn" data-filter="coffee">Лате-арт</button>
+      </div>
+
+      <div class="works-grid">
+        <!-- Робота 1: Собор -->
+        <div class="work-card reveal" data-category="graphics"
+             data-title="Архітектурна графіка: Велич бароко"
+             data-cat="Графіка • Туш та акварельний фон"
+             data-img="church.jpg"
+             data-desc="Деталізована графічна робота, виконана лінером на фактурному папері з легким акварельним тонуванням неба. У цій роботі я передала складну перспективу, ритм віконних прорізів, світлотінь купола та витончену пластику класичної архітектури.">
+          <div class="work-img-wrap">
+            <span class="work-category">Графіка</span>
+            <img src="church.jpg" alt="Архітектурна графіка собору">
+          </div>
+          <div class="work-body">
+            <div>
+              <h3>Архітектурна графіка</h3>
+              <p>Детальне опрацювання фасаду, перспективи та світлотіні лінером на текстурному папері.</p>
+            </div>
+            <span class="work-more">Розглянути ближче →</span>
+          </div>
+        </div>
+
+        <!-- Робота 2: Олень зі спилів -->
+        <div class="work-card reveal" data-category="decor"
+             data-title="Еко-панно «Лісовий олень»"
+             data-cat="Інтер'єрний декор • Натуральне дерево"
+             data-img="deer.jpg"
+             data-desc="Об'ємне настінне панно ручної роботи, створене з натуральних дерев'яних спилів різного діаметра та фактури на білому фактурному полотні. Ідеальний акцент для сучасного скандинавського або еко-інтер'єру, що додає простору тепла й природної гармонії.">
+          <div class="work-img-wrap">
+            <span class="work-category">Інтер'єрний декор</span>
+            <img src="deer.jpg" alt="Панно олень зі спилів дерева">
+          </div>
+          <div class="work-body">
+            <div>
+              <h3>Еко-панно «Олень»</h3>
+              <p>Авторська інтер'єрна композиція з натуральних дерев'яних спилів на фактурній основі.</p>
+            </div>
+            <span class="work-more">Розглянути ближче →</span>
+          </div>
+        </div>
+
+        <!-- Робота 3: Кава -->
+        <div class="work-card reveal" data-category="coffee"
+             data-title="Авторський лате-арт"
+             data-cat="Мистецтво баристи • Кавова естетика"
+             data-img="coffee.jpg"
+             data-desc="Добірка моїх улюблених малюнків на каві, створених під час роботи баристою: від класичного тюльпана та серця до витонченої розетки. Для мене кожна чашка — це маленьке полотно, де важлива точність руху, текстура молочної піни та любов до своєї справи.">
+          <div class="work-img-wrap">
+            <span class="work-category">Лате-арт</span>
+            <img src="coffee.jpg" alt="Малюнки на каві лате-арт">
+          </div>
+          <div class="work-body">
+            <div>
+              <h3>Мистецтво лате-арту</h3>
+              <p>Колекція авторських візерунків на еспресо та какао, створених з душею для кожного гостя.</p>
+            </div>
+            <span class="work-more">Розглянути ближче →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мій шлях -->
+  <section id="journey" class="timeline-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Досвід та розвиток</span>
+        <h2>Мій шлях у подіях</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-date">Теперішній час • ТФК ЛНТУ</span>
+          <h3>Студентка спеціальності «Дизайн інтер'єру»</h3>
+          <p>Вивчаю проєктування простору, живопис, архітектурну графіку, композицію та сучасні підходи до створення естетичних і комфортних інтер'єрів.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-date">Досвід роботи</span>
+          <h3>Бариста та майстриня лате-арту</h3>
+          <p>Працювала у кав'ярні, готувала авторські напої, створювала малюнки на каві та щодня дарувала людям гарний настрій через тепле спілкування.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-date">5 років у спорті + тренажерний зал</span>
+          <h3>Командний волейбол та активний спосіб життя</h3>
+          <p>П'ять років тренувань і змагань з волейболу, а зараз — регулярні заняття в спортзалі для підтримки сили, енергії та внутрішньої гармонії.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакти -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="contact-info">
+          <h2>Давай знайомитися та створювати красу разом!</h2>
+          <p>
+            Я завжди рада новим знайомствам, цікавим ідеям, творчим колабораціям або просто приємній розмові за чашкою кави. Залиш повідомлення — я обов'язково відповім!
+          </p>
+          <div class="contact-links">
+            <a href="https://instagram.com" target="_blank">📸 Instagram: @viktoria.butel</a>
+            <a href="https://t.me" target="_blank">✈️ Telegram: @viktoria_butel</a>
+            <a href="mailto:viktoria.butel@example.com">✉️ Пошта: viktoria.butel@example.com</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" id="senderName" placeholder="Як тебе звати?" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="senderContact" placeholder="Твій Instagram або Telegram" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="4" id="senderMessage" placeholder="Напиши привіт або поділися ідеєю..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Надіслати повідомлення ✨</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Вікторія Бутель • Портфоліо дизайнера інтер'єру. Створено з натхненням.
+  </footer>
+
+  <!-- Модальне вікно для робіт -->
+  <div class="modal" id="workModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">✕</button>
+      <img src="" alt="" class="modal-img" id="modalImg">
+      <div class="modal-info">
+        <span class="section-subtitle" id="modalCat"></span>
+        <h3 style="font-size: 2rem; margin-bottom: 1rem;" id="modalTitle"></h3>
+        <p style="color: var(--text-muted);" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Живий ефект друку тексту в Hero
+    const phrases = [
+      "Студентка дизайну інтер'єру в ТФК ЛНТУ 🏛️",
+      "Творча особистість та любителька лате-арту ☕",
+      "5 років у волейболі та регулярні тренування в залі 🏐",
+      "Завжди відкрита до щирих знайомств ✨"
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typingText");
+
+    function typeEffect() {
+      const current = phrases[phraseIndex];
+      if (isDeleting) {
+        typingEl.textContent = current.substring(0, charIndex--);
+      } else {
+        typingEl.textContent = current.substring(0, charIndex++);
+      }
+
+      let speed = isDeleting ? 35 : 65;
+
+      if (!isDeleting && charIndex === current.length + 1) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 400;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 2. Смужка прогресу прокрутки
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      document.getElementById("scrollProgress").style.width = progress + "%";
+    });
+
+    // 3. Плавна поява блоків при скролі
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 4. Фільтрація робіт
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const workCards = document.querySelectorAll(".work-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        workCards.forEach(card => {
+          if (filter === "all" || card.dataset.category === filter) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // 5. Модальне вікно перегляду роботи
+    const modal = document.getElementById("workModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCat = document.getElementById("modalCat");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+
+    workCards.forEach(card => {
+      card.addEventListener("click", () => {
+        modalImg.src = card.dataset.img;
+        modalCat.textContent = card.dataset.cat;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // 6. Інтерактивна форма зворотного зв'язку
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const name = document.getElementById("senderName").value;
+      btn.textContent = `Дякую, ${name}! Повідомлення надіслано 💖`;
+      btn.style.background = "#4A7C59";
+      e.target.reset();
+      setTimeout(() => {
+        btn.textContent = "Надіслати повідомлення ✨";
+        btn.style.background = "";
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
